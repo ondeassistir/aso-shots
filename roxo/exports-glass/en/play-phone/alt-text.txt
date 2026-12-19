@@ -1,0 +1,6 @@
+01.png: Roxo match page showing where to watch: free and paid channels, each with its broadcast delay level.
+02.png: Roxo list of today's games, with filters by country and status and a Free tag on games with free broadcasts.
+03.png: Live match stats in Roxo: player of the match, rating, goals, possession and the line-ups on a pitch view.
+04.png: Roxo covers more sports too: NBA score by quarter, Formula 1 standings and tabs for NFL, volleyball and tennis.
+05.png: Premier League standings table in Roxo and leagues picked by country, such as Brazil, England and Spain.
+06.png: Roxo search with trending matches and competitions, to find any team, game or league.

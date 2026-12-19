@@ -11,3 +11,4 @@ __pycache__/
 
 # recorder frames (showcase/roam5/rec.js makes them again)
 showcase/roam5/frames/
+roxo/*.zip
