@@ -36,7 +36,7 @@ const TX={
 const PROOF={pt:['5,0 ★★★★★','+15 mil downloads'],en:['5.0 ★★★★★','15K+ downloads']};
 const PW=470, PX=(W-PW)/2, k=(PW-22)/SW;
 function tablet(f,y,cover=null){const h=(PW-22)*SH/SW+22;
-  const cv=cover?`<div style="position:absolute;left:${cover[0]*100/SW}%;width:${(cover[2]-cover[0])*100/SW}%;top:${cover[1]*100/SH}%;height:${(cover[3]-cover[1])*100/SH}%;background:#0e1219"></div>`:'';
+  const cv=(cover||[]).map(c=>`<div style="position:absolute;left:${c[0]*100/SW}%;width:${(c[2]-c[0])*100/SW}%;top:${c[1]*100/SH}%;height:${(c[3]-c[1])*100/SH}%;background:#0d1117"></div>`).join('');
   return `<div class="phone" style="left:${PX}px;top:${y}px;width:${PW}px;height:${h}px"><div class="scr" style="background-image:url(${src(f)})">${cv}</div></div>`}
 const at=(key,py)=>{const [,sx,sy,sw,sh]=C[key];return [PX+11+(sx+sw/2)*k,py+11+(sy+sh/2)*k]};
 function card(key,cx,cy,w,cls='',rot=0){const [f,sx,sy,sw,sh]=C[key],q=w/sw,h=sh*q;
@@ -46,7 +46,7 @@ const badge=y=>`<div class="abs" style="top:${y}px;left:0;right:0;display:flex;a
 const head=(i,y)=>{const [a,b,s]=TX[L][i];return `<div class="head" style="top:${y}px"><div class="small fit">${a}</div><div class="big fit">${b}</div><div class="sub fit">${s}</div></div>`};
 const P=[];
 {const py=338, top=py+11+945*k, cw=330, ch=170*cw/820;
- P.push(badge(36)+head(0,112)+tablet('02-where-to-watch',py,[0,880,880,1560])+['caze','dis','espn'].map((c,i)=>card(c,PX+170,top+ch/2+i*(ch+12),cw)).join(''));}
+ P.push(badge(36)+head(0,112)+tablet('02-where-to-watch',py,[[0,880,880,1560],[886,750,2064,2752]])+['caze','dis','espn'].map((c,i)=>card(c,PX+170,top+ch/2+i*(ch+12),cw)).join(''));}
 {const py=290, [,y]=at('mcrow',py); P.push(head(1,64)+tablet('01-home',py)+card('mcrow',PX+180,y,330,'lime'));}
 {const py=290, [,y]=at('craque',py); P.push(head(2,64)+tablet('07-match-stats',py)+card('craque',370,y,420,'',-2));}
 {const py=290, [,y]=at('sports',py); P.push(head(3,64)+tablet('10-nba-scores',py)+card('sports',PX+150,y,250,'lime',-2));}
