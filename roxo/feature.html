@@ -18,6 +18,21 @@ body{background:#4918a5;font-family:Sora,sans-serif;color:#fff;padding:40px}
 <div class="panel"><div class="glow"></div></div>
 <script>
 const L=new URLSearchParams(location.search).get('lang')||'pt', DIR=L=='pt'?'pt-br':'en';
+// ?style=glass → Glass Pills variant (purple gradient, white outlines, faded medium headline, glass tags)
+const GL=new URLSearchParams(location.search).get('style')=='glass', LC=GL?'#ffffff':'#c8ff00';
+if(GL) document.head.insertAdjacentHTML('beforeend',`<style>
+.panel{background:radial-gradient(70% 120% at 18% 30%,#8d5cf5 0%,#5b24c9 50%,#3d118a 100%)}
+.glow{display:none}
+.card,.sheet{box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 18px 40px rgba(25,0,80,.5)!important}
+.card.lime{box-shadow:0 0 0 2.5px #fff,0 0 30px rgba(255,255,255,.45),0 18px 40px rgba(25,0,80,.5)!important}
+.fbig{font-weight:600!important;filter:drop-shadow(0 6px 14px rgba(30,0,80,.35))!important;letter-spacing:-1.6px!important;
+  background:linear-gradient(180deg,#fff 30%,#d4bfff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fsmall{font-weight:600!important;color:#fff!important}
+.fsub{color:#e3d6ff!important}
+.tag{display:flex;align-items:center;gap:6px;font-size:12px!important;padding:5px 12px!important;color:#fff!important;text-transform:none!important;letter-spacing:0!important;
+  background:linear-gradient(180deg,rgba(190,160,255,.6),rgba(120,70,230,.5))!important;border:1.5px solid rgba(225,205,255,.75);
+  box-shadow:inset 0 2px 6px rgba(255,255,255,.45),0 8px 18px rgba(30,0,90,.35)}
+</style>`);
 const T={pt:['Onde assistir','cada jogo','Futebol, NFL, NBA, vôlei, tênis e F1','Grátis','Assinatura'],
          en:['Where to watch','every game','Soccer, NFL, NBA, volleyball, tennis and F1','Free','Subscription']}[L];
 const img=f=>`raw/${DIR}/${f}.png`;
@@ -35,17 +50,17 @@ let cards='', lines='';
 const x0=rowCx+rowW/2, y0=rowCy;
 ch.forEach(([sy,cy,tag,bg,fg],i)=>{const [p,h]=piece('02-where-to-watch',49,sy,1222,229,chW);
   cards+=`<div class="card" style="left:${chX}px;top:${cy-h/2}px;width:${chW}px;height:${h}px">${p}</div>`;
-  if(tag) cards+=`<div class="tag" style="left:${chX}px;top:${cy-h/2-24}px;background:${bg};color:${fg}">${tag}</div>`;
-  lines+=`<path d="M${x0} ${y0} C ${x0+40} ${y0}, ${chX-46} ${cy}, ${chX-4} ${cy}" stroke="#c8ff00" stroke-width="2.2" fill="none" stroke-dasharray="${i==0?'0':'5 5'}" opacity="${i==0?1:.75}"/><circle cx="${chX-4}" cy="${cy}" r="4" fill="#c8ff00"/>`});
+  if(tag) cards+=`<div class="tag" style="left:${chX}px;top:${cy-h/2-24}px;background:${bg};color:${fg}">${GL?`<i style="width:8px;height:8px;border-radius:50%;background:${bg}"></i>`:''}${tag}</div>`;
+  lines+=`<path d="M${x0} ${y0} C ${x0+40} ${y0}, ${chX-46} ${cy}, ${chX-4} ${cy}" stroke="${LC}" stroke-width="2.2" fill="none" stroke-dasharray="${i==0?'0':'5 5'}" opacity="${i==0?1:.75}"/><circle cx="${chX-4}" cy="${cy}" r="4" fill="${LC}"/>`});
 document.querySelector('.panel').insertAdjacentHTML('beforeend',`
  <div class="abs" style="left:48px;top:84px;display:flex;align-items:center;gap:10px"><img src="img/elephant-tv-white.png" style="height:40px"><span style="font-weight:700;font-size:25px">Roxo</span></div>
  <div class="abs" style="left:48px;top:150px;width:290px">
-  <div style="font-weight:500;font-size:31px;letter-spacing:-.6px;color:#e7dcff;white-space:nowrap">${T[0]}</div>
-  <div style="font-weight:800;font-size:${L=='pt'?54:50}px;letter-spacing:-2px;line-height:1.08;white-space:nowrap;filter:drop-shadow(0 0 8px rgba(255,255,255,.42))">${T[1]}</div>
-  <div style="font-size:15px;color:#b9a8d8;margin-top:14px;line-height:1.45">${T[2]}</div></div>
+  <div class="fsmall" style="font-weight:500;font-size:31px;letter-spacing:-.6px;color:#e7dcff;white-space:nowrap">${T[0]}</div>
+  <div class="fbig" style="font-weight:800;font-size:${L=='pt'?54:50}px;letter-spacing:-2px;line-height:1.08;white-space:nowrap;filter:drop-shadow(0 0 8px rgba(255,255,255,.42))">${T[1]}</div>
+  <div class="fsub" style="font-size:15px;color:#b9a8d8;margin-top:14px;line-height:1.45">${T[2]}</div></div>
  <div class="sheet" style="left:${shX}px;top:${shY}px;width:${shW}px;height:${Math.min(shH,500-shY-40)}px">${sheet}
    <div class="abs" style="left:0;right:0;bottom:0;height:60px;background:linear-gradient(180deg,rgba(14,18,25,0),#0e1219)"></div></div>
- <svg class="abs" style="left:0;top:0" width="1024" height="500">${lines}<circle cx="${x0}" cy="${y0}" r="5" fill="#c8ff00"/></svg>
+ <svg class="abs" style="left:0;top:0" width="1024" height="500">${lines}<circle cx="${x0}" cy="${y0}" r="5" fill="${LC}"/></svg>
  <div class="card lime" style="left:${rowCx-rowW/2}px;top:${rowCy-rowH/2}px;width:${rowW}px;height:${rowH}px">${row}</div>
  ${cards}`);
 </script></body></html>
