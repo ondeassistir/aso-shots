@@ -1,0 +1,6 @@
+01.png: Página do jogo no Roxo mostrando onde assistir: canais grátis e pagos, cada um com o nível de delay da transmissão.
+02.png: Lista dos jogos de hoje no Roxo, com filtros por país e status e a etiqueta Grátis nos jogos com transmissão aberta.
+03.png: Estatísticas ao vivo de uma partida no Roxo, com craque do jogo, nota, gols, posse de bola e escalações em campo.
+04.png: Roxo também cobre outros esportes: placar da NBA por quarto, classificação da Fórmula 1 e abas de NFL, vôlei e tênis.
+05.png: Tabela de classificação da Premier League no Roxo e seleção de ligas por país, como Brasil, Inglaterra e Espanha.
+06.png: Busca do Roxo com partidas e competições em alta, para encontrar qualquer time, jogo ou campeonato.

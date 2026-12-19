@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Roxo · Glow Night set</title>
+<!-- Usage: set.html?store=ios|play&lang=pt|en  (ios panels 440×956 → 1320×2868 / 1206×2622; play panels 450×800 → 1080×1920) -->
+<style>
+@font-face{font-family:Sora;src:url(fonts/sora.woff2) format('woff2');font-weight:100 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Sora;src:url(fonts/sora-ext.woff2) format('woff2');font-weight:100 800;unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+*{box-sizing:border-box;margin:0}
+body{background:#4918a5;font-family:Sora,sans-serif;color:#fff;padding:40px;display:flex;gap:28px;width:max-content}
+.panel{position:relative;overflow:hidden;border-radius:34px;flex:none;background:#07040d}
+.abs{position:absolute}
+.glow{position:absolute;inset:0;background:radial-gradient(120% 34% at 50% 0%,#4918a5 0%,rgba(73,24,165,.35) 40%,transparent 72%),radial-gradient(90% 26% at 50% 106%,#6b2bd9 0%,transparent 70%)}
+.crop{position:relative;background-repeat:no-repeat}
+.phone{position:absolute;border-radius:58px;padding:9px;background:#0d0a14;box-shadow:0 0 0 2px #a57bf4,0 0 26px 2px rgba(165,123,244,.55),0 0 80px rgba(120,60,255,.35)}
+.phone.back{box-shadow:0 0 0 2px rgba(165,123,244,.6),0 0 22px rgba(165,123,244,.3);filter:brightness(.72)}
+.phone .scr{position:relative;border-radius:50px;overflow:hidden;background-size:100% auto;background-repeat:no-repeat;width:100%;height:100%}
+.card{position:absolute;overflow:hidden;border-radius:20px;box-shadow:0 0 0 1.5px rgba(165,123,244,.85),0 18px 40px rgba(0,0,0,.6),0 0 30px rgba(165,123,244,.38)}
+.card.lime{box-shadow:0 0 0 2px #c8ff00,0 18px 40px rgba(0,0,0,.6),0 0 30px rgba(200,255,0,.35)}
+.head{position:absolute;left:0;right:0;text-align:center}
+.small{font-weight:500;font-size:33px;letter-spacing:-.6px;color:#e7dcff;white-space:nowrap}
+.big{font-weight:800;font-size:60px;letter-spacing:-2px;line-height:1.06;white-space:nowrap;filter:drop-shadow(0 0 7px rgba(255,255,255,.42))}
+.sub{font-weight:400;font-size:15.5px;color:#b9a8d8;margin-top:12px;white-space:nowrap}
+</style></head><body>
+<script>
+const Q=new URLSearchParams(location.search), STORE=Q.get('store')||'ios', L=Q.get('lang')||'pt', DIR=L=='pt'?'pt-br':'en';
+const G=STORE=='ios'?{W:440,H:956}:{W:450,H:800};
+const SW=1320,SH=2868, src=f=>`raw/${DIR}/${f}.png`;
+const C={ // source rects in the raw 1320×2868 screens
+ caze:['02-where-to-watch',49,1508,1222,229], dis:['02-where-to-watch',49,1855,1222,229], espn:['02-where-to-watch',49,2107,1222,229],
+ chips:['01-home',75,1447,1196,95], mcrow:['01-home',72,2318,1177,181], sports:['01-home',0,356,1320,139],
+ craque:['07-match-stats',48,1530,1220,482], flags:['05-leagues',40,710,1160,280], top3:['04-standings',40,1290,1250,400],
+ search:['06-search',48,505,1224,140], nbascore:['10-nba',338,752,648,228], f1top:['09-f1-championship',48,600,1240,460]};
+const TX={
+ pt:[['Onde assistir','cada jogo','Grátis ou pago, com o delay de cada canal'],
+     ['Os jogos de hoje','num só lugar','Com destaque para os jogos grátis'],
+     ['Estatísticas e','escalações','Ao vivo: posse, xG e nota de cada jogador'],
+     ['Muito além do','futebol','NFL, NBA, vôlei, tênis e Fórmula 1'],
+     ['A tabela do seu','campeonato','Brasileirão, Champions, Libertadores e mais'],
+     ['Ache qualquer jogo','em segundos','Times, partidas e competições']],
+ en:[['Where to watch','every game','Free or paid, with each channel’s delay'],
+     ['All of today’s games','in one place','With the free games highlighted'],
+     ['Live stats and','line-ups','Possession, xG and every player’s rating'],
+     ['Way beyond','soccer','NFL, NBA, volleyball, tennis and F1'],
+     ['Every league’s','standings','Brasileirão, Champions League, Libertadores and more'],
+     ['Find any game','in seconds','Teams, matches and competitions']]};
+const PROOF={pt:['5,0 ★★★★★','+15 mil downloads'],en:['5.0 ★★★★★','15K+ downloads']};
+
+function phone(f,x,y,w,cls='',cover=null){const h=(w-18)*SH/SW+18;
+  const cv=cover?`<div style="position:absolute;left:0;right:0;top:${cover[0]*100/SH}%;height:${(cover[1]-cover[0])*100/SH}%;background:#0e1219"></div>`:'';
+  return `<div class="phone ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="scr" style="background-image:url(${src(f)})">${cv}</div></div>`}
+// a UI piece at width w, placed with its centre at (cx,cy)
+function card(key,cx,cy,w,cls='',rot=0){const [f,sx,sy,sw,sh]=C[key],k=w/sw,h=sh*k;
+  return `<div class="card ${cls}" style="left:${cx-w/2}px;top:${cy-h/2}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)"><div class="crop" style="width:${w}px;height:${h}px;background-image:url(${src(f)});background-size:${SW*k}px auto;background-position:${-sx*k}px ${-sy*k}px"></div></div>`}
+// centre (in panel px) of a source rect shown inside a phone at (px,py,pw)
+const at=(key,px,py,pw)=>{const [,sx,sy,sw,sh]=C[key],k=(pw-18)/SW;return [px+9+(sx+sw/2)*k,py+9+(sy+sh/2)*k]};
+const laurel=c=>`<svg width="34" height="62" viewBox="0 0 34 62"><g fill="${c}">${[0,1,2,3,4].map(i=>`<ellipse cx="${20-i*1.5}" cy="${8+i*11}" rx="5" ry="9" transform="rotate(${-35+i*6} ${20-i*1.5} ${8+i*11})"/>`).join('')}</g></svg>`;
+const badge=y=>`<div class="abs" style="top:${y}px;left:0;right:0;display:flex;align-items:center;gap:6px;justify-content:center">${laurel('#e9ddff')}<div style="text-align:center;line-height:1.2"><div style="font-weight:700;font-size:20px;color:#e9ddff">${PROOF[L][0]}</div><div style="font-weight:500;font-size:14px;color:#e9ddff;opacity:.85">${PROOF[L][1]}</div></div><div style="transform:scaleX(-1)">${laurel('#e9ddff')}</div></div>`;
+const head=(i,y)=>{const [a,b,s]=TX[L][i];return `<div class="head" style="top:${y}px"><div class="small fit">${a}</div><div class="big fit">${b}</div><div class="sub fit">${s}</div></div>`};
+
+const ios=STORE=='ios', W=G.W, cx=W/2;
+const P=[];
+// 1 · Hook: where to watch
+{let pw=ios?316:292, px=cx-pw/2, py=ios?330:222, k=(pw-18)/SW, top=py+9+1440*k+8, gap=ios?86:80, cw=ios?388:372;
+ P.push((ios?badge(62):'')+head(0,ios?150:58)+phone('02-where-to-watch',px,py,pw,'',[1440,2345])+
+  ['caze','dis','espn'].map((c,i)=>card(c,cx,top+cw*229/1222/2+i*gap,cw)).join(''));}
+// 2 · Today's games
+{let pw=ios?330:300, px=cx-pw/2, py=ios?262:222; const [,y1]=at('chips',px,py,pw), [,y2]=at('mcrow',px,py,pw);
+ P.push(head(1,ios?86:58)+phone('01-home',px,py,pw)+card('chips',cx,y1,ios?404:404)+card('mcrow',cx,y2,ios?410:400,'lime'));}
+// 3 · Stats + line-ups
+{let pw=ios?262:240, py=ios?282:232;
+ P.push(head(2,ios?86:58)+phone('08-lineups',W-pw-14,py+(ios?70:48),pw,'back')+phone('07-match-stats',14,py,pw)+
+  card('craque',cx+(ios?-10:-6),py+(ios?380:330),ios?360:330,'',-2));}
+// 4 · Beyond soccer
+{let pw=ios?262:240, py=ios?282:232;
+ P.push(head(3,ios?86:58)+phone('09-f1-championship',W-pw-14,py+(ios?70:48),pw,'back')+phone('10-nba',14,py,pw)+
+  card('sports',cx,py+(ios?250:222),ios?420:428)+card('nbascore',cx-40,py+(ios?470:392),ios?250:230,'lime',-3));}
+// 5 · Standings
+{let pw=ios?330:300, px=cx-pw/2, py=ios?262:222; const [,y]=at('top3',px,py,pw);
+ P.push(head(4,ios?86:58)+phone('04-standings',px,py,pw)+card('top3',cx,y,ios?412:410)+card('flags',cx,py+(ios?600:500),ios?372:362,'',2));}
+// 6 · Search + brand close
+{let pw=ios?330:300, px=cx-pw/2, py=ios?262:222; const [,y]=at('search',px,py,pw);
+ P.push(head(5,ios?86:58)+phone('06-search',px,py,pw)+card('search',cx,y,ios?410:410,'lime')+
+  `<div class="abs" style="left:0;right:0;bottom:0;height:${ios?230:170}px;background:linear-gradient(180deg,rgba(7,4,13,0) 0%,rgba(7,4,13,.92) 55%,#07040d 100%)"></div><div class="abs" style="left:0;right:0;bottom:${ios?34:24}px;display:flex;align-items:center;justify-content:center;gap:12px;filter:drop-shadow(0 0 14px rgba(165,123,244,.7))"><img src="img/elephant-tv-white.png" style="height:46px"><span style="font-weight:700;font-size:30px;letter-spacing:-.5px">Roxo</span></div>`);}
+
+document.body.innerHTML=P.map(h=>`<div class="panel" style="width:${W}px;height:${G.H}px"><div class="glow"></div>${h}</div>`).join('');
+document.fonts.ready.then(()=>{document.querySelectorAll('.fit').forEach(e=>{const max=W-44;if(e.scrollWidth>max){const fs=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(fs*max/e.scrollWidth)+'px'}});
+  document.body.dataset.sora=document.fonts.check('800 60px Sora')&&[...document.fonts].some(f=>f.family.includes('Sora')&&f.status=='loaded')});
+</script></body></html>
