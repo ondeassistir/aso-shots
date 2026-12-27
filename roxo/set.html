@@ -43,7 +43,6 @@ const TX={
      ['Way beyond','soccer','NFL, NBA, volleyball, tennis and F1'],
      ['Every league’s','standings','Brasileirão, Champions League, Libertadores and more'],
      ['Find any game','in seconds','Teams, matches and competitions']]};
-const PROOF={pt:['5,0 ★★★★★','+15 mil downloads'],en:['5.0 ★★★★★','15K+ downloads']};
 
 function phone(f,x,y,w,cls='',cover=null){const h=(w-18)*SH/SW+18;
   const cv=cover?`<div style="position:absolute;left:0;right:0;top:${cover[0]*100/SH}%;height:${(cover[1]-cover[0])*100/SH}%;background:#0e1219"></div>`:'';
@@ -53,15 +52,13 @@ function card(key,cx,cy,w,cls='',rot=0){const [f,sx,sy,sw,sh]=C[key],k=w/sw,h=sh
   return `<div class="card ${cls}" style="left:${cx-w/2}px;top:${cy-h/2}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)"><div class="crop" style="width:${w}px;height:${h}px;background-image:url(${src(f)});background-size:${SW*k}px auto;background-position:${-sx*k}px ${-sy*k}px"></div></div>`}
 // centre (in panel px) of a source rect shown inside a phone at (px,py,pw)
 const at=(key,px,py,pw)=>{const [,sx,sy,sw,sh]=C[key],k=(pw-18)/SW;return [px+9+(sx+sw/2)*k,py+9+(sy+sh/2)*k]};
-const laurel=c=>`<svg width="34" height="62" viewBox="0 0 34 62"><g fill="${c}">${[0,1,2,3,4].map(i=>`<ellipse cx="${20-i*1.5}" cy="${8+i*11}" rx="5" ry="9" transform="rotate(${-35+i*6} ${20-i*1.5} ${8+i*11})"/>`).join('')}</g></svg>`;
-const badge=y=>`<div class="abs" style="top:${y}px;left:0;right:0;display:flex;align-items:center;gap:6px;justify-content:center">${laurel('#e9ddff')}<div style="text-align:center;line-height:1.2"><div style="font-weight:700;font-size:20px;color:#e9ddff">${PROOF[L][0]}</div><div style="font-weight:500;font-size:14px;color:#e9ddff;opacity:.85">${PROOF[L][1]}</div></div><div style="transform:scaleX(-1)">${laurel('#e9ddff')}</div></div>`;
 const head=(i,y)=>{const [a,b,s]=TX[L][i];return `<div class="head" style="top:${y}px"><div class="small fit">${a}</div><div class="big fit">${b}</div><div class="sub fit">${s}</div></div>`};
 
 const ios=STORE=='ios', W=G.W, cx=W/2;
 const P=[];
 // 1 · Hook: where to watch
-{let pw=ios?316:292, px=cx-pw/2, py=ios?330:222, k=(pw-18)/SW, top=py+9+1440*k+8, gap=ios?86:80, cw=ios?388:372;
- P.push((ios?badge(62):'')+head(0,ios?150:58)+phone('02-where-to-watch',px,py,pw,'',[1440,2345])+
+{let pw=ios?316:292, px=cx-pw/2, py=ios?262:222, k=(pw-18)/SW, top=py+9+1440*k+8, gap=ios?86:80, cw=ios?388:372;
+ P.push(head(0,ios?86:58)+phone('02-where-to-watch',px,py,pw,'',[1440,2345])+
   ['caze','dis','espn'].map((c,i)=>card(c,cx,top+cw*229/1222/2+i*gap,cw)).join(''));}
 // 2 · Today's games
 {let pw=ios?330:300, px=cx-pw/2, py=ios?262:222; const [,y1]=at('chips',px,py,pw), [,y2]=at('mcrow',px,py,pw);
